@@ -1,0 +1,71 @@
+/* Fine-grained selectors keep the disclosure independent of surrounding cards. */
+details.pyr {
+  min-width: 0;
+  padding: 0 12px;
+  border-radius: 10px;
+  background: #f6f7f2;
+  color: #294541;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.pyr > summary {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 8px 0;
+  color: #1e554f;
+  font-weight: 650;
+  list-style: none;
+  cursor: pointer;
+}
+
+.pyr > summary::-webkit-details-marker { display: none; }
+.pyr > summary:focus-visible, .pyr a:focus-visible {
+  outline: 3px solid #b18a48;
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+.pyr > summary::after {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin: -3px 4px 0 auto;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+.pyr[open] > summary::after { margin-top: 3px; transform: rotate(225deg); }
+.pyr-icon {
+  flex: 0 0 22px;
+  height: 19px;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  background: linear-gradient(to bottom, #b78e4d 0 31%, transparent 31% 39%,
+    #70958a 39% 64%, transparent 64% 72%, #21524d 72% 100%);
+}
+
+.pyr .pyr-variant {
+  padding: 8px 10px;
+  margin: 0 0 10px;
+  color: #704718;
+  background: #faf0dc;
+  border-radius: 6px;
+  font-size: 13px;
+}
+.pyr-levels { margin: 0 0 10px; }
+.pyr-levels div { padding: 7px 0 7px 11px; border-inline-start: 3px solid #b78e4d; }
+.pyr-levels div + div { margin-top: 3px; border-color: #70958a; }
+.pyr-levels div:last-child { border-color: #21524d; }
+.pyr-levels dt { font-weight: 700; }
+.pyr-levels dt span { margin-left: 4px; font-size: 12px; font-weight: 400; color: #546963; }
+.pyr-levels dd { margin: 0; }
+.pyr-maker { border-top: 1px solid #d3ded5; padding-top: 10px; }
+.pyr-maker p { margin: 3px 0; }
+.pyr-maker b { font-weight: 550; }
+.pyr .pyr-note { margin: 9px 0 0; font-size: 13px; color: #48605b; }
+.pyr-sources { display: flex; flex-wrap: wrap; gap: 2px 15px; padding: 6px 0 10px; font-size: 13px; }
+.pyr-sources a { padding: 4px 0; text-underline-offset: 3px; }

@@ -1,28 +1,35 @@
-# ScentOS v0.2.0 – Empfehlungsvorschau für Beta 1.0
+# ScentOS · 1.0.0-beta.1
 
-GitHub-Pages-PWA mit **erklärbaren Top-3-Empfehlungen** aus der persönlichen Sammlung. Bisherige lokale IndexedDB-Daten werden weder gelöscht noch neu angelegt; das Datenbankschema ist unverändert.
+Die erste Testversion verbindet persönliche Dufttests mit der täglichen Auswahl. Die PWA läuft lokal im Browser. Jede Person hat ein eigenes Profil. Der Katalog wird von allen Profilen dieses Browsers gemeinsam genutzt.
 
-## Neue Funktionen innerhalb des vereinbarten Beta-Umfangs
-- Anlass manuell wählen, inklusive Freitext (gewinnt vor automatisch erkanntem Anlass).
-- Tageszeit automatisch aus Gerätezeit, optional geplanten Zeitpunkt wählen.
-- Open-Meteo-Wetter anhand **eines eingegebenen Orts ohne GPS** automatisch abrufen oder Temperatur manuell angeben, auch offline. Keine Wetterwerte werden als dauerhaft aktuell gespeichert.
-- Bis zu drei Düfte: nur **vorhanden**, optional bestellte Proben; Wunschliste nie als tragbare Empfehlung. Optionaler Filter nur mit bestätigtem Approval.
-- Unbewertete Düfte werden neutral gewertet, nie als abgelehnt. Profil-/Bewertungsdaten eines anderen Profils bleiben außen vor.
-- Erklärung je Empfehlung und transparente Faktorbeiträge, von einem kleinen **vorläufigen Heuristik-Score (0–100)**.
-- Der bestehende JSON-Export/Import, Duftsammel- und Testablauf funktioniert weiterhin.
+## Die erste Runde
 
-## Vorläufiges Modell – K04/K05 noch nicht fachlich beschlossen
-Die v0.2-Gewichte **Anlass 35, Wetter 25, Tageszeit 15, eigene Bewertung 15, Jahreszeit 10 %** werden proportional auf zusammen **95 %** reduziert. Die vereinbarten fünf persönlichen Eigenschaften erhalten **zusammen maximal 5 %**. Nur direkte Übereinstimmung einer Eigenschaft mit einem Katalog-Tag oder einer Duftnote wirkt positiv; **alle nicht zuordenbaren persönlichen Merkmale neutral (0,5)**. Es werden keine psychologischen Eigenschaften aus Duftnoten erraten.
+1. Unter **Daten sichern** eine Kopie der bestehenden Daten exportieren.
+2. In **Meine Sammlung** verfügbare Düfte als „vorhanden“ markieren. Wunschlisten bleiben außen vor. Bestellte Proben werden nur auf Wunsch einbezogen.
+3. Unter **Dufttests** eine Szene beschreiben, passende Facetten frei eingeben oder vorgeschlagene Begriffe bestätigen. Ein Duft pro Tag erleichtert den Vergleich. Die persönliche Bewertung reicht von 0 bis 10. Auch unvollständige Tests sind möglich.
+4. Bei **Empfehlungen** eine Facette wählen. Mit „Offen für alles“ zählt allein der Kontext. Die Ergebnisliste erklärt ihre Reihenfolge.
+5. Die **Duftpyramide** ist bei 13 Katalogvarianten in Katalog, Test und Empfehlung aufklappbar. Sie nennt Quellen für die Phasen und die Herstellerangaben separat. Die hinterlegte nachfüllbare Variante von Sì ist als offen markiert.
 
-Anlass-Tag-Aliase, Temperatureignung und Tageszeit sind bewusst **heuristisch**; fehlende Metadaten und Wetter bei Verbindungsproblemen zählen neutral. Der angezeigte Score ist kein objektives Gütesiegel. Nicht quantifizierte Duftbewertungen oder Approval-Kommentare werden nicht automatisch in eine Punktzahl übersetzt.
+## So trifft die App ihre Auswahl
 
-Wetterquelle: [Open-Meteo](https://open-meteo.com/). Der reine Ortsname wird an die Geocoding-API übertragen, kein GPS. Manuelles Wetter bleibt bei Offline-Nutzung möglich. Niederschlag/Luftfeuchte werden derzeit nicht numerisch gewichtet.
+Die gewählte Facette hat Vorrang. Die App berücksichtigt exakte, bestätigte Begriffe nach Vereinheitlichung von Großschreibung und Leerzeichen. Lokale Wortregeln liefern optionale Vorschläge aus dem Freitext. Ein Sprachmodell ist nicht angebunden. Weitere Vorschläge stammen aus den bisherigen Facetten des aktiven Profils.
 
-**Noch nicht implementiert:** Google-Calendar-OAuth und Veranstaltungsklassifizierung, voll ausgearbeitete gegenseitige Freigaben, bestätigte Tragehistorie. Kein Login, keine Geräte-Synchronisierung.
+Innerhalb jeder Gruppe entscheidet der Kontextwert. Die Gewichte für Anlass, Wetter, Tageszeit, persönliche Bewertung und Jahreszeit betragen 35, 25, 15, 15 und 10 Prozent von 95 Punkten. Bis zu 5 Punkte entfallen auf persönliche Eigenschaften. Fehlende Angaben zählen neutral. Freigaben können als Filter aktiviert werden. Im Modus „Kotaro Lives Alone“ entfällt der Filter.
 
-## Sicherheit, Deployment, Tests
-Publiziere ausschließlich die Dateien dieses Ordners im öffentlichen GitHub-Repository. **Nie** die persönliche ScentOS-JSON-Datensicherung oder Testdaten in GitHub hochladen.
+Jedes Profil hat eine eigene Rangliste. Bei Gleichstand erhalten die Düfte denselben Platz. Pro Duft zählt der jüngste ausgefüllte Wert je Feld. Die Sortierung folgt Testdatum, dann Bearbeitungszeit, dann aufsteigender ID. Ohne Zehnerwertung dient der Mittelwert vorhandener Gesamtbewertungen auf der früheren Skala von 1 bis 5 weiter als Grundlage für den Kontextwert.
 
-GitHub Pages: `Settings > Pages > Deploy from a branch > main > /(root)`; Änderungen am Branch lösen eine neue Bereitstellung aus.
+## Daten und Update
 
-Lokal: `python -m http.server 8080`, dann `http://localhost:8080`. Tests: `node --test tests/*.test.mjs`. Nach Deployment die installierte App **vollständig schließen und neu öffnen**, gegebenenfalls das PWA-Menü neu laden und unter „Empfehlungen“ die neue Ansicht prüfen. Kein Löschen von Website-Daten oder Neuinstallieren nötig.
+- IndexedDB bleibt bei Version 1. Vorhandene Datensätze werden beim Start weder überschrieben noch neu angelegt. Die neuen optionalen Felder eines Tests sind `association`, `facets`, `personalRating10` und `updatedAt`.
+- Die Duftpyramiden liegen separat in `scentos_pyramids.json`. Marke, Name und Konzentration müssen übereinstimmen. Der bestehende JSON-Import ergänzt fehlende Datensätze und überspringt bekannte IDs.
+- Persönliche Sicherungen enthalten alle lokalen Profile und privaten Notizen. Sie gehören nicht in das öffentliche Repository. Die Profile dienen der Trennung im Alltag und sind nicht passwortgeschützt.
+- Wetter ist standardmäßig aus. Manuelle Temperaturen funktionieren offline. Bei aktivierter Automatik wird der eingegebene Ortsname über Open-Meteo aufgelöst, danach werden Wetterdaten für die Koordinaten abgerufen. Es wird kein GPS verwendet.
+- Es gibt keine Cloud-Synchronisierung, verifizierte Freigabe über Geräte hinweg oder Kalenderanbindung.
+
+## Test und Freigabe
+
+`node --test tests/*.test.mjs` prüft Fachlogik, Oberflächenbausteine, Import und die Liste der Offline-Dateien. `python tests/ui_isolated.py` nutzt einen separaten Chromium-Kontext mit Playwright und benötigt einen verfügbaren Browser. Der Test startet für sich einen lokalen HTTP-Server.
+
+Für einen manuellen Test im Projektordner `python -m http.server 8080 --bind 127.0.0.1` ausführen und [die lokale App](http://127.0.0.1:8080/) öffnen. Die Daten einer lokalen Testadresse sind von der installierten App getrennt.
+
+Vor einer Veröffentlichung auf dem Live-Zweig das Update mit vorhandenen Daten, den Offline-Neustart auf einem Mobilgerät und das Wiederherstellen einer Sicherung in einem separaten Testprofil des Browsers prüfen. Am bestehenden Live-Ursprung niemals zum Aktualisieren den Website-Speicher löschen.

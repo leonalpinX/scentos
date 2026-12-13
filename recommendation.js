@@ -1,3 +1,6 @@
+import {scentProfile} from './facets.js';
+import {normalized} from './model.js';
+
 // ScentOS: erklärbare, vorläufige Heuristik für Beta 1.0.
 // Die vorläufigen v0.2-Gewichte 35/25/15/15/10 werden proportional
 // auf 95 % skaliert, damit die vereinbarten maximal 5 % Profildaten hinzukommen.
@@ -72,7 +75,11 @@ function timePart(fragrance,when){
   return matched?{value:1,label:'Tageszeit passend',details:`${period==='abend'?'Abend/Nacht':'Tag'}: Tag „${matched}“`}
     :{value:0.35,label:'Tageszeit weniger passend',details:`${period==='abend'?'Abend/Nacht':'Tag'}: kein zugehöriger Anlass-Tag`};
 }
-function ratingPart(tests){
+function ratingPart(tests,personalRating10){
+  if(personalRating10!==null){
+    return {value:personalRating10/10,label:'Deine Bewertung',
+      details:`Aktuelle persönliche Bewertung ${personalRating10.toLocaleString('de-DE')}/10`};
+  }
   const vals=tests.map(t=>Number(t.overall)).filter(v=>finite(v)&&v>=1&&v<=5);
   // Number(null) ist 0, wird durch >=1 ausgeschlossen.
   if(!vals.length)return fallback('Bewertung neutral','Noch keine eigene numerische Gesamtbewertung');
@@ -103,7 +110,7 @@ function shortReason(parts){
   }
   return lines.length?lines.slice(0,3).join(' · '):'Wenig eindeutige Eignungsdaten, neutrale Annahmen';
 }
-export function recommend({catalog=[],collections=[],approvals=[],tests=[],profile,occasion='kein_anlass',customOccasion='',temperature=null,when=new Date(),latitude=50.87,includeOrdered=false,approvedOnly=false}={}){
+export function recommend({catalog=[],collections=[],approvals=[],tests=[],profile,occasion='kein_anlass',customOccasion='',desiredFacet='',temperature=null,when=new Date(),latitude=50.87,includeOrdered=false,approvedOnly=false}={}){
   if(!profile?.id)return [];
   const at=when instanceof Date?when:new Date(when);
   if(!Number.isFinite(at.getTime()))throw new Error('Ungültiger Empfehlungszeitpunkt.');
@@ -115,21 +122,33 @@ export function recommend({catalog=[],collections=[],approvals=[],tests=[],profi
     testsById.get(t.fragranceId).push(t);
   }
   const desired=normalizedOccasion(occasion);
+  const facetKey=normalized(desiredFacet);
   const result=[];
   for(const f of catalog){
     const item=collectionById.get(f.id);
     if(!item||!(item.status==='vorhanden'||includeOrdered&&item.status==='bestellt'))continue;
     const approval=approvedById.has(f.id)?approvedById.get(f.id):null;
     if(approvedOnly&&profile.approver?.mode==='named'&&approval!==true)continue;
+    const ownTests=testsById.get(f.id)||[];
+    const personal=scentProfile(ownTests,profile.id,f.id);
+    const matchedFacet=facetKey&&personal.facets.find(label=>normalized(label)===facetKey);
+    const facetMatch=Boolean(matchedFacet);
     const parts={
       occasion:occasionPart(f,desired,customOccasion),weather:weatherPart(f,temperature),
-      time:timePart(f,at),rating:ratingPart(testsById.get(f.id)||[]),
+      time:timePart(f,at),rating:ratingPart(ownTests,personal.personalRating10),
       season:seasonPart(f,at,latitude),profile:profilePart(f,profile.traits)
     };
     const breakdown=Object.fromEntries(Object.entries(BASE_WEIGHTS).map(([key,w])=>[key,{...parts[key],weight:w*0.95}]));
     breakdown.profile={...parts.profile,weight:PROFILE_WEIGHT};
     const score=Object.values(breakdown).reduce((sum,v)=>sum+v.value*v.weight,0);
-    result.push({fragrance:f,score:Math.round(score*10)/10,breakdown,reason:shortReason(parts),approval,status:item.status});
+    const reason=facetMatch
+      ? [`Passt zu deiner Facette „${matchedFacet}“`,personal.association,shortReason(parts)].filter(Boolean).join(' · ')
+      : shortReason(parts);
+    result.push({fragrance:f,score:Math.round(score*10)/10,breakdown,reason,facetMatch,approval,status:item.status});
   }
-  return result.sort((a,b)=>b.score-a.score||a.fragrance.brand.localeCompare(b.fragrance.brand,'de')||a.fragrance.name.localeCompare(b.fragrance.name,'de')||a.fragrance.id.localeCompare(b.fragrance.id,'de')).slice(0,3);
+  // Die gewünschte Facette setzt eine Priorität, der sichtbare Score bleibt nachvollziehbar.
+  return result.sort((a,b)=>Number(b.facetMatch)-Number(a.facetMatch)||b.score-a.score||
+    a.fragrance.brand.localeCompare(b.fragrance.brand,'de')||
+    a.fragrance.name.localeCompare(b.fragrance.name,'de')||
+    a.fragrance.id.localeCompare(b.fragrance.id,'de')).slice(0,3);
 }

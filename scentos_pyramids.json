@@ -1,0 +1,571 @@
+{
+  "format": "scentos-duftpyramiden-v1",
+  "stand": "2026-12-13",
+  "sprache": "de-DE",
+  "katalogVersion": "0.3.0-public-demo",
+  "nutzung": "Katalogergänzung für ScentOS. Die Zuordnung erfolgt über Marke, Duftname, Konzentration und bei bekannter ID zusätzlich über die ID.",
+  "lesart": "Die Pyramide beschreibt den möglichen Verlauf. Die Noten können sich überlagern. Herstellerangaben und zusätzliche Einordnungen bleiben getrennt. Eine Rezeptur lässt sich aus diesen Angaben nicht ableiten.",
+  "einordnung": "https://www.haut.de/duefte/der-duftablauf/",
+  "duefte": [
+    {
+      "id": "tf-oud-wood-edp",
+      "marke": "Tom Ford",
+      "name": "Oud Wood",
+      "konzentration": "Eau de Parfum",
+      "kollektion": "Private Blend",
+      "hersteller": {
+        "quelle": "https://www.tomfordbeauty.com/products/oud-wood-eau-de-parfum",
+        "duftnoten": [
+          "Kardamom",
+          "Rosa Pfeffer",
+          "Patschuli",
+          "Amber",
+          "Oud",
+          "Tonkabohne"
+        ],
+        "weitereNuancen": [
+          "Rosenholz",
+          "Sandelholz",
+          "Vetiver"
+        ]
+      },
+      "duftpyramide": {
+        "kopfnote": [
+          "Rosenholz",
+          "Kardamom",
+          "Sichuanpfeffer"
+        ],
+        "herznote": [
+          "Oud",
+          "Sandelholz",
+          "Vetiver"
+        ],
+        "basisnote": [
+          "Tonkabohne",
+          "Amber",
+          "Vanille"
+        ],
+        "quelle": "https://www.olfastory.com/de/parfum/oud-wood",
+        "anbieter": "Olfastory",
+        "typ": "Sekundärquelle"
+      },
+      "hinweis": "Olfastory nennt Sichuanpfeffer im Auftakt. Tom Ford nennt rosa Pfeffer und Patschuli unter den Schlüsselnoten. Die Vanille stammt aus der Pyramide von Olfastory."
+    },
+    {
+      "id": "tf-tobacco-vanille-edp",
+      "marke": "Tom Ford",
+      "name": "Tobacco Vanille",
+      "konzentration": "Eau de Parfum",
+      "kollektion": "Private Blend",
+      "hersteller": {
+        "quelle": "https://www.tomfordbeauty.com/products/tobacco-vanille-eau-de-parfum",
+        "duftnoten": [
+          "Tabakblatt",
+          "Ingwer",
+          "Gewürznoten",
+          "Tonkabohne",
+          "Kakao",
+          "Fruchtakkord"
+        ],
+        "weitereNuancen": [
+          "Vanille",
+          "Trockenfrüchte",
+          "Süßer Baumsaft"
+        ]
+      },
+      "duftpyramide": {
+        "kopfnote": [
+          "Tabakblatt",
+          "Ingwer",
+          "Gewürze"
+        ],
+        "herznote": [
+          "Tabakblüte",
+          "Tonkabohne",
+          "Vanille",
+          "Kakao"
+        ],
+        "basisnote": [
+          "Trockenfrüchte",
+          "Süße Hölzer"
+        ],
+        "quelle": "https://www.mueller.de/p/tom-ford-tobacco-vanille-eau-de-parfum-7181564077/",
+        "anbieter": "Müller",
+        "typ": "Sekundärquelle"
+      },
+      "hinweis": "Bei Müller ergänzen sich die Detailtabelle mit Ingwer und der Beschreibungstext mit Tabakblüte."
+    },
+    {
+      "id": "tf-fucking-fabulous-edp",
+      "marke": "Tom Ford",
+      "name": "Fucking Fabulous",
+      "konzentration": "Eau de Parfum",
+      "kollektion": "Private Blend",
+      "hersteller": {
+        "quelle": "https://www.tomfordbeauty.com/products/fucking-fabulous-eau-de-parfum",
+        "duftnoten": [
+          "Bittermandelöl",
+          "Tonka-Resinoid",
+          "Iriswurzelakkord",
+          "Cashmeran",
+          "Lederakkord",
+          "Muskatellersalbeiöl"
+        ],
+        "weitereNuancen": [
+          "Lavendel",
+          "Vanille",
+          "Amber",
+          "Helle Hölzer"
+        ]
+      },
+      "duftpyramide": {
+        "kopfnote": [
+          "Muskatellersalbei",
+          "Lavendel"
+        ],
+        "herznote": [
+          "Leder",
+          "Bittermandel",
+          "Vanille",
+          "Iriswurzel"
+        ],
+        "basisnote": [
+          "Leder",
+          "Tonkabohne",
+          "Cashmeran",
+          "Helle Hölzer",
+          "Amber"
+        ],
+        "quelle": "https://scentarchy.com/perfume/fuckingfabulous",
+        "anbieter": "Scentarchy",
+        "typ": "Sekundärquelle"
+      }
+    },
+    {
+      "id": "tf-lost-cherry-edp",
+      "marke": "Tom Ford",
+      "name": "Lost Cherry",
+      "konzentration": "Eau de Parfum",
+      "kollektion": "Private Blend",
+      "hersteller": {
+        "quelle": "https://www.tomfordbeauty.com/products/lost-cherry-eau-de-parfum",
+        "duftnoten": [
+          "Schwarzkirschakkord",
+          "Bittermandel",
+          "Sauerkirschsirup",
+          "Rosenabsolue",
+          "Perubalsam",
+          "Geröstete Tonka"
+        ],
+        "weitereNuancen": [
+          "Kirschlikörakkord",
+          "Jasmin-Sambac",
+          "Sandelholz",
+          "Vetiver",
+          "Zedernholz"
+        ]
+      },
+      "duftpyramide": {
+        "kopfnote": [
+          "Schwarzkirsche",
+          "Kirschlikör",
+          "Bittermandel"
+        ],
+        "herznote": [
+          "Sauerkirschsirup",
+          "Türkische Rose",
+          "Jasmin-Sambac"
+        ],
+        "basisnote": [
+          "Geröstete Tonkabohne",
+          "Perubalsam",
+          "Sandelholz",
+          "Vetiver",
+          "Zedernholz"
+        ],
+        "quelle": "https://petitperfume.de/products/tom-ford-lost-cherry",
+        "anbieter": "Petitperfume",
+        "typ": "Sekundärquelle"
+      }
+    },
+    {
+      "id": "tf-noir-extreme-edp",
+      "marke": "Tom Ford",
+      "name": "Noir Extreme",
+      "konzentration": "Eau de Parfum",
+      "kollektion": "Signature",
+      "hersteller": {
+        "quelle": "https://www.tomfordbeauty.com/products/noir-extreme-eau-de-parfum",
+        "duftnoten": [
+          "Neroliöl",
+          "Safran",
+          "Indischer Kulfi-Akkord",
+          "Rosenabsolue",
+          "Sandelholz",
+          "Vanille"
+        ],
+        "weitereNuancen": [
+          "Warme Gewürze",
+          "Zitrusnoten",
+          "Kardamom",
+          "Jasmin",
+          "Orangenblüte",
+          "Amber"
+        ]
+      },
+      "duftpyramide": {
+        "kopfnote": [
+          "Mandarine",
+          "Neroli",
+          "Kardamom",
+          "Muskat",
+          "Safran"
+        ],
+        "herznote": [
+          "Kulfi",
+          "Rose",
+          "Mastixharz",
+          "Jasmin",
+          "Orangenblüte"
+        ],
+        "basisnote": [
+          "Amber",
+          "Sandelholz",
+          "Vanille",
+          "Holzige Noten"
+        ],
+        "quelle": "https://parfumgroup.de/products/tom-ford-noir-extreme-eau-de-parfum",
+        "anbieter": "ParfumGroup",
+        "typ": "Sekundärquelle"
+      }
+    },
+    {
+      "id": "tf-ombre-leather",
+      "marke": "Tom Ford",
+      "name": "Ombré Leather",
+      "konzentration": "Parfum",
+      "kollektion": "Signature",
+      "hersteller": {
+        "quelle": "https://www.tomfordbeauty.com/products/ombre-leather-parfum",
+        "duftnoten": [
+          "Kardamom",
+          "Jasmin-Sambac",
+          "Schwarzes Leder",
+          "Patschuli",
+          "Weißes Moos",
+          "Amber"
+        ],
+        "weitereNuancen": [
+          "Veilchenblatt",
+          "Zedernholz",
+          "Grüner Tabak"
+        ]
+      },
+      "duftpyramide": {
+        "kopfnote": [
+          "Veilchenblatt",
+          "Zedernholz"
+        ],
+        "herznote": [
+          "Jasmin-Sambac",
+          "Iriswurzel"
+        ],
+        "basisnote": [
+          "Leder",
+          "Tabak",
+          "Holzige Noten"
+        ],
+        "quelle": "https://www.fragrantica.com/perfume/Tom-Ford/Ombre-Leather-Parfum-68716.html",
+        "anbieter": "Fragrantica",
+        "typ": "Sekundärquelle"
+      },
+      "hinweis": "Eigenständige Parfum-Variante. Tom Ford beschreibt Veilchenblatt, Zedernholz und einen Hauch grünen Tabak."
+    },
+    {
+      "id": "tf-ombre-leather-edp",
+      "marke": "Tom Ford",
+      "name": "Ombré Leather",
+      "konzentration": "Eau de Parfum",
+      "kollektion": "Signature",
+      "hersteller": {
+        "quelle": "https://www.tomfordbeauty.com/products/ombre-leather-eau-de-parfum",
+        "duftnoten": [
+          "Schwarzer Lederakkord",
+          "Kardamom",
+          "Jasmin-Sambac",
+          "Patschuli",
+          "Weißes Moos",
+          "Amber"
+        ],
+        "weitereNuancen": [
+          "Vetiver",
+          "Veilchenblüte"
+        ]
+      },
+      "duftpyramide": {
+        "kopfnote": [
+          "Kardamom",
+          "Safran",
+          "Jasmin-Sambac"
+        ],
+        "herznote": [
+          "Schwarzes Leder",
+          "Patschuli",
+          "Vetiver"
+        ],
+        "basisnote": [
+          "Weißes Moos",
+          "Canyon Amber"
+        ],
+        "quelle": "https://www.mueller.de/p/tom-ford-ombre-leather-eau-de-parfum-6333687784/?itemId=2891714",
+        "anbieter": "Müller",
+        "typ": "Sekundärquelle"
+      },
+      "hinweis": "Beim Eau de Parfum zeigt Tom Ford die Veilchenblüte im Notenporträt. Der Safran stammt aus der Tabelle von Müller."
+    },
+    {
+      "id": "tf-bois-pacifique-edp",
+      "marke": "Tom Ford",
+      "name": "Bois Pacifique",
+      "konzentration": "Eau de Parfum",
+      "kollektion": "Signature",
+      "hersteller": {
+        "quelle": "https://www.tomfordbeauty.com/products/bois-pacifique-eau-de-parfum",
+        "duftnoten": [
+          "Kurkuma",
+          "Weißes Sandelholz",
+          "Eichenholz-Absolue",
+          "Akigalawood™",
+          "Kardamom",
+          "Weihrauch"
+        ],
+        "weitereNuancen": [
+          "Irisbutter",
+          "Zedernholz"
+        ]
+      },
+      "duftpyramide": {
+        "kopfnote": [
+          "Kardamom",
+          "Akigalawood™",
+          "Kurkuma"
+        ],
+        "herznote": [
+          "Weihrauch",
+          "Iris",
+          "Zeder",
+          "Eiche",
+          "Weißes Sandelholz"
+        ],
+        "basisnote": [
+          "Ambra",
+          "Vanille"
+        ],
+        "quelle": "https://www.mueller.de/p/tom-ford-bois-pacifique-eau-de-parfum-IPN3064582/",
+        "anbieter": "Müller",
+        "typ": "Sekundärquelle"
+      },
+      "hinweis": "Ambra und Vanille als Basis stammen aus der Aufstellung von Müller."
+    },
+    {
+      "id": "tf-soleil-blanc-edp",
+      "marke": "Tom Ford",
+      "name": "Soleil Blanc",
+      "konzentration": "Eau de Parfum",
+      "kollektion": "Private Blend",
+      "hersteller": {
+        "quelle": "https://www.tomfordbeauty.com/products/soleil-blanc-eau-de-parfum",
+        "duftnoten": [
+          "Bergamotte",
+          "Kardamomöl",
+          "Pistazienakkord",
+          "Ylang-Ylang",
+          "Benzoe-Extrakt",
+          "Coco-de-Mer-Akkord"
+        ],
+        "weitereNuancen": []
+      },
+      "duftpyramide": {
+        "kopfnote": [
+          "Pistazie",
+          "Kardamom",
+          "Bergamotte",
+          "Rosa Pfeffer"
+        ],
+        "herznote": [
+          "Ylang-Ylang",
+          "Jasmin",
+          "Tuberose"
+        ],
+        "basisnote": [
+          "Kokosnuss",
+          "Ambra",
+          "Tonkabohne",
+          "Benzoeharz"
+        ],
+        "quelle": "https://parfumgroup.de/products/tom-ford-soleil-blanc-eau-de-parfum",
+        "anbieter": "ParfumGroup",
+        "typ": "Sekundärquelle"
+      },
+      "hinweis": "Die Tonkabohne steht nur in der ergänzenden Pyramide. Tom Ford führt einen Coco-de-Mer-Akkord."
+    },
+    {
+      "id": "tf-costa-azzurra-edp",
+      "marke": "Tom Ford",
+      "name": "Costa Azzurra",
+      "konzentration": "Eau de Parfum",
+      "kollektion": "Signature",
+      "hersteller": {
+        "quelle": "https://www.tomfordbeauty.com/products/costa-azzurra-eau-de-parfum",
+        "duftnoten": [
+          "Zitrone",
+          "Zypressenöl",
+          "Eichenholz",
+          "Treibholzakkord",
+          "Zistrosen-Absolue",
+          "Salziger Amber"
+        ],
+        "weitereNuancen": [
+          "Meeresluft",
+          "Immergrüne Noten",
+          "Aromatische Noten"
+        ]
+      },
+      "duftpyramide": {
+        "kopfnote": [
+          "Italienische Zitrone"
+        ],
+        "herznote": [
+          "Zypresse",
+          "Pinie",
+          "Wacholder"
+        ],
+        "basisnote": [
+          "Eichenholz",
+          "Zistrose"
+        ],
+        "quelle": "https://www.parfumdreams.de/Tom-Ford/Fragrance/Signature/Eau-de-Parfum-Spray/index_47884.aspx",
+        "anbieter": "parfumdreams · Beschreibung",
+        "typ": "Sekundärquelle"
+      },
+      "hinweis": "Für die Signature-Version folgt die Pyramide dem ausführlichen Duftverlauf bei parfumdreams. Die Kurzangabe dort setzt die Zypresse bereits in den Auftakt."
+    },
+    {
+      "id": "tf-grey-vetiver-edp",
+      "marke": "Tom Ford",
+      "name": "Grey Vetiver",
+      "konzentration": "Eau de Parfum",
+      "kollektion": "Signature",
+      "hersteller": {
+        "quelle": "https://www.tomfordbeauty.com/products/grey-vetiver-eau-de-parfum",
+        "duftnoten": [
+          "Orangenblüte",
+          "Grapefruit",
+          "Muskatnuss",
+          "Piment",
+          "Vetiver",
+          "Eichenmoos"
+        ],
+        "weitereNuancen": [
+          "Edelhölzer",
+          "Zitrusnoten",
+          "Gewürze"
+        ]
+      },
+      "duftpyramide": {
+        "kopfnote": [
+          "Grapefruit",
+          "Orangenblüte",
+          "Salbei"
+        ],
+        "herznote": [
+          "Muskatnuss",
+          "Iriswurzel",
+          "Piment"
+        ],
+        "basisnote": [
+          "Vetiver",
+          "Holzige Noten",
+          "Eichenmoos",
+          "Ambra"
+        ],
+        "quelle": "https://www.mueller.de/p/tom-ford-grey-vetiver-eau-de-parfum-5872150614/",
+        "anbieter": "Müller",
+        "typ": "Sekundärquelle"
+      }
+    },
+    {
+      "id": "burberry-hero-edp",
+      "marke": "Burberry",
+      "name": "Hero",
+      "konzentration": "Eau de Parfum",
+      "kollektion": "",
+      "hersteller": {
+        "quelle": "https://de.burberry.com/burberry-hero-eau-de-parfum-100-ml-p40827901",
+        "duftnoten": [
+          "Weihrauch",
+          "Benzoe",
+          "Zedernholzöle",
+          "Kiefer"
+        ],
+        "weitereNuancen": []
+      },
+      "duftpyramide": {
+        "kopfnote": [
+          "Kiefernnadeln",
+          "Weihrauch"
+        ],
+        "herznote": [
+          "Benzoeharz",
+          "Weihrauch"
+        ],
+        "basisnote": [
+          "Atlaszeder",
+          "Himalayazeder",
+          "Virginiazeder"
+        ],
+        "quelle": "https://parfumgroup.de/products/burberry-hero-eau-de-parfum",
+        "anbieter": "ParfumGroup",
+        "typ": "Sekundärquelle"
+      },
+      "hinweis": "Burberry nennt auch Kiefer im Fundament. ParfumGroup ordnet die Kiefernnadeln dem Auftakt zu und benennt die drei Zedernarten."
+    },
+    {
+      "id": "armani-si-edp-intense",
+      "marke": "Giorgio Armani",
+      "name": "Sì",
+      "konzentration": "Eau de Parfum Intense",
+      "kollektion": "",
+      "variante": "Nachfüllbar · WW-00745-ARM",
+      "zuordnungBestaetigen": true,
+      "hersteller": {
+        "quelle": "https://www.armanibeauty.de/dufte/damenduft/si/si-eau-de-parfum-intense/ww-00745-arm.html",
+        "duftnoten": [
+          "Schwarzer Johannisbeernektar",
+          "Damaszenerrosen-Absolue",
+          "Davanaöl",
+          "Bourbon-Vanille",
+          "Schwarztee"
+        ],
+        "weitereNuancen": []
+      },
+      "duftpyramide": {
+        "kopfnote": [
+          "Nektar schwarzer Johannisbeeren"
+        ],
+        "herznote": [
+          "Damaszenerrosen-Absolue",
+          "Davanaöl"
+        ],
+        "basisnote": [
+          "Bourbon-Vanille aus Madagaskar",
+          "Schwarztee aus Indien"
+        ],
+        "quelle": "https://www.armanibeauty.de/dufte/damenduft/si/si-eau-de-parfum-intense/ww-00745-arm.html",
+        "anbieter": "Armani Beauty",
+        "typ": "Hersteller"
+      },
+      "hinweis": "Die Angaben gelten ausschließlich für die nachfüllbare Ausgabe von Sì Eau de Parfum Intense. Andere Ausgaben können sich in ihren Duftnoten unterscheiden."
+    }
+  ]
+}

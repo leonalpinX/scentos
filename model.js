@@ -1,5 +1,5 @@
 // ScentOS Beta 1.0: pure domain transformations and validation; no DOM/IndexedDB here.
-export const VERSION = '0.2.0-recommendation-preview';
+export const VERSION = '1.0.0-beta.1';
 export const STORES = ['catalog','profiles','collections','approvals','tests','wearLogs','settings'];
 export const APPROVAL_STATES = { pending: null, approved: true, rejected: false };
 export const COLLECTION_STATES = ['vorhanden','bestellt','wunschliste'];
@@ -24,7 +24,7 @@ export function approvalLabel(profile) {
 }
 export function validateFragrance(f, catalog=[], editingId=null) {
   const brand = String(f.brand ?? '').trim(), name = String(f.name ?? '').trim();
-  if (!brand || !name) throw new Error('Marke und Duftname sind Pflichtfelder (vorläufige K03-Regel).');
+  if (!brand || !name) throw new Error('Marke und Duftname sind Pflichtfelder.');
   const fp = fingerprint({...f,brand,name});
   if (catalog.some(x=>x.id!==editingId && fingerprint(x)===fp)) {
     throw new Error('Ein Duft mit derselben Marke, demselben Namen und derselben Konzentration ist bereits vorhanden.');
